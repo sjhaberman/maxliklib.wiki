@@ -4,7 +4,7 @@ Welcome to the maxliklib wiki!
 
 
 ## nr.cpp and associated header file nr.h
-nr.cpp provides a Newton-Raphson algorithm for maximization of a strictly concave function of a single variable.  The function provides some basic procedures to stabilize the Newton-Raphson algorithm by limiting step size and by modifying the algorithm in case the function value does not increase in a satisfactory fashion.
+nr.cpp provides a Newton-Raphson algorithm for maximization of a strictly concave function of a single variable when the function approaches minus infinity whenever the absolute value of the function argument approaches infinity.  The function provides some basic procedures to stabilize the Newton-Raphson algorithm by limiting step size and by modifying the algorithm in case the function value does not increase in a satisfactory fashion.
 
 The function is
 nrvar nr(const int maxit,const double tol,const double start,
