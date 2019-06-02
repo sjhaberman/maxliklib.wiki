@@ -1,10 +1,7 @@
 Welcome to the maxliklib wiki!
 # Maxliklib: C++ functions for use in maximum likelihood
-Maxliklib provides a library of C++ functions for use in maximum likelihood.  The library builds on the Armadillo library found at http://arma.sourceforge.net.  The Armadillo library is described in a paper, " Armadillo: a template-based C++ library for linear algebra,"  by Conrad Sanderson and Ryan Curtis in 2016 in the _Journal of Open Source Software_, 1, 26.  https://doi.org/10.1007/978-3-319-96418-8_50.  All numerical variables in maxliklib have type int or double.  Compilations are made with the flag -std=c++11 for the C++11 standard library.  When a function has a line "#include<armadillo>," then compiling and linking requires use of the Armadillo library.
+Maxliklib provides a library of C++ functions for use in maximum likelihood.  The library builds on the Armadillo library found at http://arma.sourceforge.net.  The Armadillo library is described in a paper, " Armadillo: a template-based C++ library for linear algebra,"  by Conrad Sanderson and Ryan Curtis in 2016 in the _Journal of Open Source Software_, 1, 26.  https://doi.org/10.1007/978-3-319-96418-8_50.  All numerical variables in maxliklib have type int or double.  Compilation flags depend on the specific operating system, C++ compiler, and location of the Armadillo installation.  When a function has a line "#include<armadillo>," then compiling and linking requires use of the Armadillo library.
 
 ## The following functions are provided:
-* nr.cpp is a Newton-Raphson algorithm for maximization of a real function on the real line with a continuous and negative second derivative that approaches minus infinity as the argument approaches infinity.
-
-
-
-
+* nr.cpp is a Newton-Raphson algorithm for maximization of a real function on the real line with a continuous and negative second derivative that approaches minus infinity as the argument approaches infinity.  Some modifications of the algorithm are made to ensure stability.
+* nrs.cpp is similar to nr.cpp; however, it is not required that the second continuous derivative be negative.  It still is required that a single critical point exists and that this point is the location of the maximum.  Some modifications of the Newton-Raphson algorithm are made to ensure stability.
