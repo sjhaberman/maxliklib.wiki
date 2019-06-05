@@ -8,5 +8,5 @@ Maxliklib provides a library of C++ functions for use in maximum likelihood.  Th
 * nrv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin;.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 * nrvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; and such that f.value has only one critical point.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 
-###Functions for Various Generalized Linear Models
+### Functions for Various Generalized Linear Models
 * wcrossprod.cpp is a utility for production of a weighted sum of cross-products.
