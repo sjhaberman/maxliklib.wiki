@@ -9,8 +9,18 @@ These functions are in the repository directory **Newton-Raphson**.  They includ
 * nrv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin;.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 * nrvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; and such that f.value has only one critical point.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 
+### Tools for computations
+
+These functions are in the directory **tools**.
+* wcrossprod.cpp is a utility for production of a weighted sum of cross-products.
+
+
 ### Functions for logit analysis
 These functions are in the repository directory **logitanalysis**.
-* wcrossprod.cpp is a utility for production of a weighted sum of cross-products.  It is also used when logit analysis is not involved.
-* logitfunct.cpp provides the log likelihood function together with its gradient and the inveseHessian matrix under a logit model.
-* logits.cpp finds the maximum log likelihood, the location of the maximum, and the inverse of -1 times the Hessian matrix of the log likelihood at the maximum.  This inverse estimates the asymptotic covariance matrix of the location of the maximum.
+* logitfunct.cpp provides the log likelihood function together with its gradient and Hessian matrix under a logit model.
+* logits.cpp finds the maximum log likelihood, the location of the maximum, and the inverse of -1 times the Hessian matrix of the log likelihood at the maximum for a logit model.  This inverse estimates the asymptotic covariance matrix of the location of the maximum.
+
+### Functions for probit analysis
+These functions are in the repository directory **probitanalysis**.
+* probitfunct.cpp provides the log likelihood function together with its gradient and Hessian matrix under a probit model.
+* probits.cpp finds the maximum log likelihood, the location of the maximum, and the inverse of -1 times the Hessian matrix of the log likelihood at the maximum for a probit model.  This inverse estimates the asymptotic covariance matrix of the location of the maximum.
