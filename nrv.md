@@ -9,9 +9,9 @@ The function nrv.cpp returns a struct object with members locmax, max, grad, and
 
 The arguments of nrv.cpp are the following:
 
-* maxit: the maximum number of main iterations should be positive
-* maxits: the maximum number of secondary iterations.
-* tol: the largest positive change in function value in a main iteration that indicates satisfactory convergence.
+* maxit: the maximum number of main iterations should be positive.
+* maxits: the maximum number of secondary iterations should be positive.
+* tol: the largest positive change in function value in a main iteration that indicates satisfactory convergence.  Should be positive.
 * start: the starting value.
 * stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
 * b: an indicator greater than 1 for satisfactory behavior of an iteration.

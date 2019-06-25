@@ -10,8 +10,16 @@ These functions are in the repository directory **Newton-Raphson**.  They includ
 * nrs.cpp is similar to nr.cpp; however, it is not required that the second continuous derivative be negative.  It still is required that a single critical point exists and f.value(x) approaches -&infin; as |x| approaches &infin;.  Some modifications of the Newton-Raphson algorithm are made to ensure stability.
 * nrv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin;.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 * nrvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; and such that f.value has only one critical point.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
-* nrwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrv.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The approach is closely related to that in nr.cpp
+* nrwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrv.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The approach is closely related to that in nr.cpp.
 * nrswv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrvs.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The algorithm corresponds to gradient descent if the Hessian matrix of f.value at x is not negative-definite.
+
+### Functions based on interpolation for two points.
+
+These functions are in the directory twopoints.
+
+* davidon.cpp approximates the location of the maximum of a real function  on the real line by use of a cubic interpolation based on the value and derivative of the real function  at two distinct points.
+* linear.cpp approximates the location of the maximum of a real function on the real line by use of a linear interpolation based on the derivative of the real function at two different points.
+* twopoint.cpp finds the location and value of the maximum of a real function on the real line that approaches -&infin; as the absolute value of the argument approaches &infin;.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
 
 These functions are in the directory **tools**.
 * wcrossprod.cpp is a utility for production of a weighted sum of cross-products.

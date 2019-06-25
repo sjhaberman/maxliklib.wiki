@@ -8,8 +8,8 @@ nrvar nr(const int maxit,const double tol,const double start,
          function<fd2(double)> f)
 
 The function returns a struct object with members locmax, max, der1, and der2.  Here locmax is the location of the maximum of f.value, max is the maximum value of f.value, der1 is the first derivative of f.value at locmax, and der2 is the second derivative of f.value at locmax. The function arguments are the following:
-* maxit: the maximum number of iterations should be positive
-* tol: the largest positive change in function value in a normal iteration that indicates satisfactory convergence
+* maxit: the maximum number of iterations should be positive.
+* tol: the largest positive change in function value in a normal iteration that indicates satisfactory convergence.
 * start: the starting value.
 * stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
 * b: an indicator greater than 1 for satisfactory behavior of an iteration

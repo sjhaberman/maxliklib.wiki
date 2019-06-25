@@ -6,7 +6,7 @@ The function declaration is
  nrvvar nrs(const int maxit, const double stepmax,const double b, vec v,nrvvar varx,function<fd2v(double)> f)
 
  The function returns a struct object with members locmax, max, grad, and hess.  Here locmax is the vector varx.locmax+$alpha;v) that maximizes f.value(varx.locmax+av) over real numbers a, max is  f.value(varx.locmax+&alpha;v), grad is the gradient of f.value at varx.locmax+&alpha;v, and hess is the negative-definite and continuous Hessian matrix of f.value at varx.locmax+&alpha;v. The function arguments are the following:
- * maxit: the maximum number of iterations should be positive
+ * maxit: the maximum number of iterations should be positive.
  * stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
  * b: an indicator greater than 1 for satisfactory behavior of an iteration.
  * v: the direction to use. f.value(vecmax.locmax+av)is increasing in a at 0.

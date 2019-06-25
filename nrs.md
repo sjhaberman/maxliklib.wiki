@@ -9,10 +9,10 @@ The function returns a struct with members locmax, max, der1, and der2. Here loc
 
 The function arguments are the following:
 
-* maxit: the maximum number of iterations should be positive
-* tol: the largest positive change in function value in a normal iteration that indicates satisfactory convergence
+* maxit: the maximum number of iterations should be positive.
+* tol: the largest positive change in function value in a normal iteration that indicates satisfactory convergence.
 * start: the starting value.
-* stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm
+* stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
 * b: an indicator greater than 1 for satisfactory behavior of an iteration
 * f: a function on a double-precision argument with value a struct object with members f.value, f.der1, and f.der2, where f.value is the function value, f.der1 is the first derivative, and f.der2 is the second derivative. The derivative f.der1 at locmax should be close to 0, although some deviation is typicall observed due to imperfect approximation.
 

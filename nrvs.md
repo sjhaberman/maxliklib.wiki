@@ -9,12 +9,12 @@ The function nrvs.cpp returns a struct object with members locmax, max, grad, an
 
 The arguments of nrvs.cpp are the following:
 
-* maxit: the maximum number of main iterations should be positive
-* maxits: the maximum number of secondary iterations
-* tol: the largest positive change in function value in a main iteration that indicates satisfactory convergence
+* maxit: the maximum number of main iterations should be positive.
+* maxits: the maximum number of secondary iterations should be positive.
+* tol: the largest positive change in function value in a main iteration that indicates satisfactory convergence.
 * start: the starting value.
-* stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm
-* b: an indicator greater than 1 for satisfactory behavior of an iteration
+* stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
+* b: an indicator greater than 1 for satisfactory behavior of an iteration.
 * f: a function on the *p*-dimensional vector space with value a struct object with members f.value, f.grad, and f.hess, where f.value is the function value, f.grad is the gradient of f.value, and f.hess is the Hessian matrix of f.value.
 
 The function uses an iterative algorithm that yields a series of approximations to the location of the maximum.  The algorithm stops at any iteration at which the approximation yields a first derivative of 0.  Each main iteration is normally a standard iteration of the Newton-Raphson algorithm; however, a number of exceptions exist. The normal step in the Newton-Raphson algorithm is modified if f.hess is not negative definite, if it results in a step with maximum norm greater than stepsize or if f.value does not have a positive directional derivative at the current iteration in the direction of the step for the Newton-Raphson algorithm.  In these cases, an iteration uses steepest ascent.  In addition, if the step used does not adequately increase the function value, an algorithm based on that in nr.cpp is employed to find a multiple of the step that does adequately increase the function value.  The maximum number of iterations in this secondary maximization is maxits.
