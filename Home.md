@@ -4,12 +4,14 @@ Maxliklib provides a library of C++ functions for use in maximum likelihood.  Th
 
 ### Functions related to the Newton-Raphson algorithm
 These functions are in the repository directory **Newton-Raphson**.  They include the following:
+* newton.cpp is a single step in the Newton-Raphson algorithm for maximization of a real function on the real line when the second derivative of the function is always negative.
+* newtons.cpp is a single step in the Newton-Raphson algorithm for maximization of a real function on the real line.  The Newton-Raphson step is used for a negative second derivative.  Otherwise, a step for gradient ascent is used.
 * nr.cpp is a Newton-Raphson algorithm for maximization of a real function f.value on the real line with a continuous and negative second derivative such that f.value(x) approaches -&infin; as |x| approaches &infin;.  Some modifications of the algorithm are made to ensure stability.
 * nrs.cpp is similar to nr.cpp; however, it is not required that the second continuous derivative be negative.  It still is required that a single critical point exists and f.value(x) approaches -&infin; as |x| approaches &infin;.  Some modifications of the Newton-Raphson algorithm are made to ensure stability.
 * nrv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin;.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
 * nrvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; and such that f.value has only one critical point.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
-
-### Tools for computations
+* nrwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrv.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The approach is closely related to that in nr.cpp
+* nrswv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrvs.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The algorithm corresponds to gradient descent if the Hessian matrix of f.value at x is not negative-definite.
 
 These functions are in the directory **tools**.
 * wcrossprod.cpp is a utility for production of a weighted sum of cross-products.

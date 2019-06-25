@@ -1,4 +1,4 @@
-## nrv.cpp and associated header file nrv.h
+## nrv.cpp
 The function nrv.cpp uses a modified Newton-Raphson algorithm for maximization of a strictly concave real function f.value defined, for some known positive integer dimension *p*, on the space of *p*-dimensional vectors.  The maximum norm |x| of a *p*-dimensional vector x is the maximum absolute value of an element of x.  The algorithm assumes that, if |x| approaches &infin;, f.value(x) approaches -&infin;, so that f.value has only one critical point.  In addition, the Hessian matrix of f.value is assumed continuously differentiable and negative-definite.  The algorithm of nrv.cpp provides some basic procedures to stabilize the Newton-Raphson algorithm by limiting step size and by modifying the algorithm in case f.value does not increase in a satisfactory fashion.
 
 The function declaration for nrv.cpp is
@@ -20,3 +20,5 @@ The arguments of nrv.cpp are the following:
 The function uses an iterative algorithm that yields a series of approximations to the location of the maximum.  The algorithm stops at any iteration at which the approximation yields a first derivative of 0.  Each main iteration is normally a standard iteration of the Newton-Raphson algorithm; however, a number of exceptions exist. The normal step in the Newton-Raphson algorithm is modified if it results in a step with maximum norm greater than stepsize.  In addition, if the step used does not adequately increase the function value, an algorithm based on that in nr.cpp is employed to find a multiple of the step that does adequately increase the function value.  The maximum number of iterations in this secondary maximization is maxits.
 
 The algorithm is closely related to one in Chapter 3 of the 1974 book, The Analysis of Frequency Data, by Shelby J. Haberman.
+
+The function nrv.cpp uses nrwv.cpp, newton.cpp, davidon.cpp, linear.cpp, modit.cpp, and rebound.cpp.  Armadillo is required.
