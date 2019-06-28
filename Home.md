@@ -13,24 +13,33 @@ These functions are in the repository directory **Newton-Raphson**.  They includ
 * nrwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrv.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The approach is closely related to that in nr.cpp.
 * nrswv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrvs.cpp.  The algorithm is concerned with maximization of f.value(x+av) over real a for *p*-dimensional vectors x and v such that f.value(x+av) is strictly increasing at a=0.  The algorithm corresponds to gradient descent if the Hessian matrix of f.value at x is not negative-definite.
 
-### Functions based on interpolation for two points.
+### Functions based on interpolation for two points
 
 These functions are in the directory twopoints.
 
 * davidon.cpp approximates the location of the maximum of a real function  on the real line by use of a cubic interpolation based on the value and derivative of the real function  at two distinct points.
 * linear.cpp approximates the location of the maximum of a real function on the real line by use of a linear interpolation based on the derivative of the real function at two different points.
 * twopoint.cpp finds the location and value of the maximum of a real function on the real line that approaches -&infin; as the absolute value of the argument approaches &infin;.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
+* twopointg.cpp is a variation of twopoint.cpp used in multi-dimensional cases in maximization along a line.
+
+### Gradient ascent
+
+In the directory **gradascent** is the following function for gradient ascent.
+* gradascent.cpp.
+
+### Utility functions
 
 These functions are in the directory **tools**.
-* wcrossprod.cpp is a utility for production of a weighted sum of cross-products.
+* modit.cpp is used to limit steps in algorithms.
+* rebound.cpp is used to update bounds on the location of a maximum.
 
 
-### Functions for logit analysis
-These functions are in the repository directory **logitanalysis**.
-* logitfunct.cpp provides the log likelihood function together with its gradient and Hessian matrix under a logit model.
-* logits.cpp finds the maximum log likelihood, the location of the maximum, and the inverse of -1 times the Hessian matrix of the log likelihood at the maximum for a logit model.  This inverse estimates the asymptotic covariance matrix of the location of the maximum.
-
-### Functions for probit analysis
-These functions are in the repository directory **probitanalysis**.
-* probitfunct.cpp provides the log likelihood function together with its gradient and Hessian matrix under a probit model.
-* probits.cpp finds the maximum log likelihood, the location of the maximum, and the inverse of -1 times the Hessian matrix of the log likelihood at the maximum for a probit model.  This inverse estimates the asymptotic covariance matrix of the location of the maximum.
+### Functions for maximization of log likelihood for binary and Poisson response variables.
+These functions are in the repository directory **quantal**.
+* cloglog.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=1-exp(-exp(&beta;)) of a value 1 for some real &beta;.
+* logit.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=1/(1+exp(-&beta;)) of a value 1 for some real &beta;.
+* probit.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=&Phi;(&beta;)  of a value 1 for some real &beta;, where &Phi; is the standard normal cumulative distribution function.
+* logmean.cpp finds the log likelihood component and associated first and second derivatives for a Poisson variable with mean exp(&beta;) for some real &beta;.
+* quantal.cpp finds the log likelihood component and associated first and second derivatives for a variable with one of the distributions specified by cloglog.cpp, logit.cpp, probit.cpp, and logmean.cpp.
+* quantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which each response variable given a predictor vector is a Bernoulli or Poisson variable with an associated parameter that is a linear function of the predictor.  This function applies to complementary log-log, logit, probit, and log-linear models.
+* quantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate.
