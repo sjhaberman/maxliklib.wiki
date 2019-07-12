@@ -34,12 +34,16 @@ These functions are in the directory **tools**.
 * rebound.cpp is used to update bounds on the location of a maximum.
 
 
-### Functions for maximization of log likelihood for binary and Poisson response variables.
-These functions are in the repository directory **quantal**.
+### Functions for maximization of the log likelihood for response variables with nonnegative integer values.
+These functions are in the repository directory **quantal**.  They all use the Newton-Raphson algorithm with modifications as in nrv.cpp.
 * cloglog.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=1-exp(-exp(&beta;)) of a value 1 for some real &beta;.
 * logit.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=1/(1+exp(-&beta;)) of a value 1 for some real &beta;.
 * probit.cpp finds the log likelihood component and associated first and second derivatives for a Bernoulli variable with probability p=&Phi;(&beta;)  of a value 1 for some real &beta;, where &Phi; is the standard normal cumulative distribution function.
 * logmean.cpp finds the log likelihood component and associated first and second derivatives for a Poisson variable with mean exp(&beta;) for some real &beta;.
 * quantal.cpp finds the log likelihood component and associated first and second derivatives for a variable with one of the distributions specified by cloglog.cpp, logit.cpp, probit.cpp, and logmean.cpp.
 * quantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which each response variable given a predictor vector is a Bernoulli or Poisson variable with an associated parameter that is a linear function of the predictor.  This function applies to complementary log-log, logit, probit, and log-linear models.
-* quantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate.
+* quantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model with log likelihood defined as in quantallik.cpp.
+* multlogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for a polytomous random variable on the nonnegative integer less than *r*, with probability of response y proportional to exp(&beta;(y)) for a nonnegative integer response *y<r* and an *r*-dinensional vector &beta;.
+* multquantal.cpp finds the log likelihood component and associated gradient and Hessian matrix for a polytomous random variable with a parameter specified  by multlogit.cpp.
+* multquantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which each response variable given a predictor vector has a polytomous distribution with a parameter that is a linear function of the predictor.  This function applies to parameters specified by multquantal.cpp.
+* multquantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a log-likelihood defined as in multquantallik.cpp.
