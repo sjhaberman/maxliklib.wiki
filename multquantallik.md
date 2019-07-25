@@ -1,10 +1,10 @@
-## quantallik.cpp
-quantallik.cpp provides the log likelihood and its gradient and Hessian matrix for a model for integer response variables and predictor vectors.
+## multquantallik.cpp
+multquantallik.cpp provides the log likelihood and its gradient and Hessian matrix for a model for *n* nonnegative integer response variables *Y<sub>i</sub>*, *0&leq;i<n*, with values less than the positive integer *r<sub>i-1* and corresponding *r<sub>i</sub>-1* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a nonnegative integer random variable with values less than *r<sub>i</sub>* with a parameter X<sub>*i*</sub>&beta; for a vector &beta; of dimension *p*.  The parameter definition is determined by the external char variable choice.  
 
 The function declaration is
 
-fd2v quantallik(vec beta)
+fd2v multquantallik(vec beta)
 
-fd2v is a struct with elements the double precision number value, the *p*-dimensional vector grad, and the *p* by *p* symmetric matrix hess. The vector beta is the parameter vector &beta;. The function quantallik requires an external matrix global_x of dimension *n* by *p*, an external integer vector y of dimension *n*, a nonnegative weight vector w of dimension *n*, and an external char variable choice with possible values 'C' (complementary log-log), 'L' (logit), 'P' (probit), and 'M' (log-linear).  These variables must be defined by another c++ function.  The *n*-dimensional vector of observation parameters is x\*beta.  The vector weight provides observation weights.  The rows of x that correspond to positive elements of weight should span a space of dimension *p*.  In typical cases, they represent frequency counts or are intended to function as if they were frequency counts.  The elements of y are integer responses 0.
+fd2v is a struct with elements the double precision number value, the *p*-dimensional vector grad, and the *p* by *p* symmetric matrix hess. The *p*-dimensional vector beta is the parameter vector &beta;. The function multquantallik requires an external arrays global_x of *n* *r_<sub>i</sub>-1* by *p* matrices global_x[i], 0&leq; i<n, , an external integer vector global_y of dimension *n*, a nonnegative weight vector global_w of dimension *n*, and an external char variable choice.  If choice is 'C', the parameterization is defined as in cumloglog.cpp. If choice is 'L', the parameterization is defined as in cumlogit.  If choice is 'N', the parameterization is defined as in cumprobit.cpp.  If choice is 'M', the parameterization is defined as in multlogit.cpp.
 
-The function quantallik.cpp uses the Armadillo library as well as quantal.cpp, cloglog.cpp, logit.cpp, logmean.cpp, and probit.cpp.
+The function multquantallik.cpp uses the Armadillo library as well as multquantal.cpp, cumloglog.cpp, cumlogit.cpp,  and cumprobit.cpp.

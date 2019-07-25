@@ -1,5 +1,5 @@
 ## logmean.cpp
-logmean.cpp finds the log likelihood component and associated first and second derivative for a Poisson variable with a mean of exp(&beta;) for some real &beta;.
+logmean.cpp finds the log likelihood component and associated first and second derivative for a log-linear parameterization in which &beta; is the real number such that exp(&beta;) is the expectation of a Poisson random variable *Y* such that the probability *P(Y=0)* that *Y=0* is less than 1.
 
 
 The function declaration is

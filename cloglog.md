@@ -1,5 +1,5 @@
 ## cloglog.cpp
-cloglog.cpp finds the log likelihood component and associated first and second derivative for a Bernoulli variable with a probability of the value 1 equal to 1-exp(-exp(&beta;)) for some real &beta;.
+cloglog.cpp finds the log likelihood component and associated first and second derivative for a complementary log-log parameterization in which &beta; is the real number such that 1-exp(-exp(&beta;)) is the probability *P(Y=1)* that  a  Bernoulli random variable *Y* is 1, where *0<P(Y=1)<1*.
 
 
 The function declaration is

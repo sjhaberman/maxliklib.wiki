@@ -1,5 +1,5 @@
 ## probit.cpp
-probit.cpp finds the log likelihood component and associated first and second derivative for a Bernoulli variable with a probability of the value 1 equal to &Phi;(&beta;) for some real &beta;, where &Phi; is the cumulative distribution function of a standard normal random variable.
+probit.cpp finds the log likelihood component and associated first and second derivative for a probit parameterization in which &beta; is the real number such that &Phi(&beta;) is the probability *P(Y=1)* that  a  Bernoulli random variable *Y* is 1, where 0<P(Y=1)<1 and &Phi; is the cumulative distribution of a standard normal random variable.
 
 
 The function declaration is
