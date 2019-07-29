@@ -33,6 +33,12 @@ These functions are in the directory **tools**.
 * modit.cpp is used to limit steps in algorithms.
 * rebound.cpp is used to update bounds on the location of a maximum.
 
+### Functions related to quadrature
+
+These functions related to Hermite polynomials are all based on the weight function equal to the normal density function.
+* hermcoeff.cpp is used to compute the coefficient of a Hermite polynomial of a given order.
+* hermpoly.cpp is used to compute the value of a Hermite polynomial of a given order at a specific real value.
+* hermpw.cpp is used to compute the points and weights for Gauss-Hermite quadrature.
 
 ### Functions for maximization of the log likelihood for response variables with nonnegative integer values.
 These functions are in the repository directory **quantal**.  They all use the Newton-Raphson algorithm with modifications as in nrv.cpp.
