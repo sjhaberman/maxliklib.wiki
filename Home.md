@@ -22,6 +22,7 @@ These functions are in the directory twopoints.
 * davidon.cpp approximates the location of the maximum of a real function  on the real line by use of a cubic interpolation based on the value and derivative of the real function  at two distinct points.  The approach is closely related to the technical report of W. C. Davidon in 1959 with digital object identifier 10.2172/4252678 and Argonne National Laboratory code ANL-5990.
 * linear.cpp approximates the location of the maximum of a real function on the real line by use of a linear interpolation based on the derivative of the real function at two different points.
 * twopoint.cpp finds the location and value of the maximum of a real function on the real line that approaches -&infin; as the absolute value of the argument approaches &infin;.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
+* twopointb.cpp finds the location and value of the maximum of a real function on a nonempty open real interval that approaches -&infin; as the argument approaches the upper or lower bound of the interval.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
 * twopointg.cpp is a variation of twopoint.cpp used in multi-dimensional cases in maximization along a line.
 
 ### Gradient ascent
