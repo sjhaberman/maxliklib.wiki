@@ -23,12 +23,15 @@ These functions are in the directory twopoints.
 * linear.cpp approximates the location of the maximum of a real function on the real line by use of a linear interpolation based on the derivative of the real function at two different points.
 * twopoint.cpp finds the location and value of the maximum of a real function on the real line that approaches -&infin; as the absolute value of the argument approaches &infin;.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
 * twopointb.cpp finds the location and value of the maximum of a real function on a nonempty open real interval that approaches -&infin; as the argument approaches the upper or lower bound of the interval.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
-* twopointg.cpp is a variation of twopoint.cpp used in multi-dimensional cases in maximization along a line.
+* twopointg.cpp is a variation of twopoint.cpp used in multi-dimensional cases in maximization along a line with a vector space of finite dimension.
+* twopointbg.cpp is a variation of twopointg.cpp used in multi-dimensional cases in maximization along a line for a function on a nonempty open convex set within a vector space of finite dimension.
+
 
 ### Gradient ascent
 
-In the directory **gradascent** is the following function for gradient ascent.
-* gradascent.cpp.
+In the directory **gradascent** are the following functions for gradient ascent.
+* gradascent.cpp is for a real function on a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.  The function should approach -&infin; when the norm of the function argument approaches &infin;, the function should have a unique critical point, and the function should have a unique critical point along each line.
+* gradascent.cpp is for a real function on an open convex subset of a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.   The function should approach -&infin; whenever the norm of the function argument approaches &infin; or the function argument approaches a boundary point of the convex set, the function should have a unique critical point, and the function should have a unique critical point along each line.
 
 ### Utility functions
 

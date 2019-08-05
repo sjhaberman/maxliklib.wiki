@@ -1,5 +1,5 @@
 ## twopointg.cpp
-twopointg.cpp provides an algorithm for maximization of a real function f.value along a line within a *p*-dimensional vector space.  The function f.value(x) approaches -&infin;  when the maximum norm |x| of x approaches &infin; and there is a unique critical point along each linear.  The algorithm involves cubic interpolation based on the value and gradient of f.value at two points, so it is most suitable for functions that are thrice continuously differentiable. The algorithm used by twopointg.cpp provides some basic procedures to stabilize the algorithm by limiting step size and by modifying the algorithm in case the function value does not increase in a satisfactory fashion.
+twopointg.cpp provides an algorithm for maximization of a real function f.value along a line within a *p*-dimensional vector space.  The function f.value(x) approaches -&infin;  when the maximum norm |x| of x approaches &infin; and there is a unique critical point along each line.  The algorithm involves cubic interpolation based on the value and gradient of f.value at two points, so it is most suitable for functions that are thrice continuously differentiable. The algorithm used by twopointg.cpp provides some basic procedures to stabilize the algorithm by limiting step size and by modifying the algorithm in case the function value does not increase in a satisfactory fashion.
 
 The function declaration is
 
@@ -10,6 +10,7 @@ twopointgvar twopointg(const int maxits,vec v,twopointgvar varx,
 The function returns a struct object with members locmax, max, and grad.  Here locmax is the location varx.locmax+&alpha;v of the maximum max of f.value(varx.locmax+<i>a</i>v) for real *a*,  and grad is the gradient of f.value at varx.locmax+&alpha;v. The function arguments are the following:
 * maxits: the maximum number of iterations should be positive.
 * v: the direction of maximization.
+* varx: a struct with members locmax, max, and grad such that locmax is the vector x, max is function value at x,
 * stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
 * b: an indicator greater than 1 for satisfactory behavior of an iteration.
 * f: a function on the *p*-dimensional vectors with value a struct object with members f.value and f.grad, where f.value is the function value and f.grad is the gradient of f.value.
