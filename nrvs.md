@@ -3,7 +3,7 @@ The function nrvs.cpp uses a modified Newton-Raphson algorithm for maximization 
 
 The function declaration for nrvs.cpp is
 
- nrvvar nrvs(const int maxit,const int maxits, const double tol,const vec start, const double stepmax,const double b, const double mult,function<fd2v(vec)> f)
+ nrvvar nrvs(const int maxit,const int maxits, const double tol,const vec start, const double stepmax,const double b, const double mult,const double mult,function<fd2v(vec)> f)
 
 The function nrvs.cpp returns a struct object with members locmax, max, grad, and hess. Here locmax is the location of the maximum of f.value, max is the maximum value of f.value, grad is the gradient of f.value at locmax, and hess is the Hessian matrix of f.value at locmax.  The value of grad should be close to the *p*-dimensional vector with all elements 0, but typically some elements of grad are not exactly 0 due to the fact that the algorithm only approximates the maximum.  Vector and matrix definitions use the Armadillo library.
 
@@ -15,6 +15,7 @@ The arguments of nrvs.cpp are the following:
 * start: the starting value.
 * stepmax: the maximum permitted positive absolute change in the location for a step of the Newton-Raphson algorithm.
 * b: an indicator greater than 1 for satisfactory behavior of an iteration.
+* mult: a positive multiplier used to test for ill-conditioning of the Hessian matrix.  This number is typically small, say about 0.000001.
 * f: a function on the *p*-dimensional vector space with value a struct object with members f.value, f.grad, and f.hess, where f.value is the function value, f.grad is the gradient of f.value, and f.hess is the Hessian matrix of f.value.
 
 The function uses an iterative algorithm that yields a series of approximations to the location of the maximum.  The algorithm stops at any iteration at which the approximation yields a gradient with all elements 0.  Each main iteration is normally a standard iteration of the Newton-Raphson algorithm; however, a number of exceptions exist. The normal step in the Newton-Raphson algorithm is modified if f.hess is not negative definite, if it results in a step with maximum norm greater than stepsize or if f.value does not have a positive directional derivative at the current iteration in the direction of the step for the Newton-Raphson algorithm.  In these cases, an iteration uses steepest ascent.  In addition, if the step used does not adequately increase the function value, an algorithm based on that in nr.cpp is employed to find a multiple of the step that does adequately increase the function value.  The maximum number of iterations in this secondary maximization is maxits.
