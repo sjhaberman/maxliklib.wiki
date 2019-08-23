@@ -73,3 +73,18 @@ These functions are in the repository directory **quantal**.  They all use the N
 * ranklogitlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter X&beta; for some vector &beta; of dimension *p*.  The parameterization is defined as  in ranklogit.cpp.
 
 * ranklogitmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in ranklogitlik.cpp.
+
+
+### Functions for maximization of the log likelihood for response variables with continuous distributions.
+
+These functions are in the repository directory **continuous**.  
+
+* locationscale.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
+
+* logistic012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard logistic distribution.
+
+* logistic.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+
+* normal012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard normal distribution.
+
+* normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
