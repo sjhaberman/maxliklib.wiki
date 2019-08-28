@@ -6,4 +6,4 @@ The function declaration is
 
 fd2 gumbel012(double y)
 
-The struct fd2 has elements value, der1, and der2.  The log density is returned in value, der1 is the first derivative, and der2 is the second derivative.  The Armadillo library is required.
+The struct fd2 has elements value, der1, and der2.  The log density is returned in value, der1 is the first derivative, and der2 is the second derivative.

@@ -73,6 +73,13 @@ These functions are in the repository directory **quantal**.  They all use the N
 * ranklogitlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter o+X&beta; for some unknown vector &beta; of dimension *p* and some known vector o of dimension *r-1*.  The parameterization is defined as  in ranklogit.cpp.
 
 * ranklogitmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in ranklogitlik.cpp.
+* gradf.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a general graded parameterization.
+* graded.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a graded parameterization specified  by gradf.cpp, gumbelf012.cpp, logisticf012.cpp, and normalf012.cpp.
+* gradedlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response variable *Y* with nonnegative integer values less than the integer *r>1* conditional on the *r-1* by *p* predictor matrix X is distributed as a polytomous random variable with associated parameter o+X&beta;, where &beta; is an unknown  vector of dimension *p* and o is a known vector of dimension *r-1*.  The parameterization is specified as in graded.cpp.
+* gradedmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in gradedlik.cpp.
+* gumbelf012.cpp provides the distribution function, first derivative, and second derivative for the standard Gumbel distribution.
+* logisticf012.cpp provides the distribution function, first derivative, and second derivative for the standard logistic distribution.
+* normalf012.cpp provides the distribution function, first derivative, and second derivative for the standard normal distribution.
 
 
 ### Functions for maximization of the log likelihood for response variables with continuous distributions.
