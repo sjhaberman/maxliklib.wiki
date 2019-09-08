@@ -5,4 +5,4 @@ The function declaration is
 
 fd2v multlogit(int y, vec beta)
 
-The struct fd2v has elements value, grad, and hess.  Here for a response equal to the nonnegative integer y<r, value is the log likelihood component at &beta;, grad is the corresponding component gradient, and hess is the corresponding Hessian matrix.  The function uses the Armadillo library.
+The struct fd2v has elements value, grad, and hess.  Here for a response equal to the nonnegative integer *y<r*, value is the log likelihood component at &beta;, grad is the corresponding component gradient, and hess is the corresponding Hessian matrix.  The function uses the Armadillo library.
