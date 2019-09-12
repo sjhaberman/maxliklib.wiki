@@ -52,6 +52,10 @@ These functions related to Hermite polynomials are all based on the weight funct
 * hermpoly.cpp is used to compute the value of a Hermite polynomial of a given order at a specific real value.
 * hermpw.cpp is used to compute the points and weights for Gauss-Hermite quadrature.
 
+These functions are related to adaptive quadrature.
+* adapt.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on the real line and to adjust the corresponding weight function.
+* adaptv.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on a vector space and to adjust the corresponding weight function.
+
 ### Functions for maximization of the log likelihood for response variables with nonnegative integer values.
 These functions are in the repository directory **quantal**.  They all use the Newton-Raphson algorithm with modifications as in nrv.cpp.
 * cloglog.cpp finds the log likelihood component and associated first and second derivatives for the complementary log-log parameterization such that &beta; is the real number for which 1-exp[-exp(&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
