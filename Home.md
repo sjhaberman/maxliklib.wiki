@@ -55,6 +55,8 @@ These functions related to Hermite polynomials are all based on the weight funct
 These functions are related to adaptive quadrature.
 * adapt.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on the real line and to adjust the corresponding weight function.
 * adaptv.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on a vector space and to adjust the corresponding weight function.
+* gradfact.cpp enumerates all combinations of specified finite sets of integers;
+* gradprods.cpp finds quadrature weights and quadrature points for multivariate integration based on quadrature weights and quadrature points for univariate integration.
 
 ### Functions for maximization of the log likelihood for response variables with nonnegative integer values.
 These functions are in the repository directory **quantal**.  They all use the Newton-Raphson algorithm with modifications as in nrv.cpp.

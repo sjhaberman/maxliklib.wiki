@@ -6,4 +6,4 @@ The function declaration is
 
 pwv adapt(vec loc, mat lt, pwv pws)
 
-The struct pwv has matrix element points and vector element weights.  The variable loc is a and the variable lt is B.  The original points are provided by pws.points, and the original weights are pws.weights.  The transformed points are adaptv.points, and the transformed weights are adaptv.weights.  If any diagonal element of lt is not positive, then adaptv is set equal to pws.
+The struct pwv has matrix element points and vector element weights.  The variable loc is a and the variable lt is B.  The original points are provided by pws.points, and the original weights are pws.weights.  The transformed points are adaptv.points, and the transformed weights are adaptv.weights.  If any diagonal element of lt is not positive, then adaptv is set equal to pws.  The Armadillo library is used.
