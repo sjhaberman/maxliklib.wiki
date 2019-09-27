@@ -1,5 +1,5 @@
 ## normal.cpp
-normal.cpp fd2 finds the log likelihood component and associated gradient and Hessian matrix at a real number *y* for a random variable distributed as &phi;(&beta;(0)+&beta;(1)*y*)&beta;(1), where &phi; is the standard normal density, for a parameter vector &beta; of dimension 2.  The component &beta;(1) should be positive.
+normal.cpp  finds the log likelihood component and associated gradient and Hessian matrix at a real number *y* for a random variable distributed as &phi;(&beta;(0)+&beta;(1)*y*)&beta;(1), where &phi; is the standard normal density, for a parameter vector &beta; of dimension 2.  The component &beta;(1) should be positive.
 
 
 The function declaration is

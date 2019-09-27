@@ -105,3 +105,15 @@ These functions are in the repository directory **continuous**.
 * normal012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard normal distribution.
 
 * normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+
+### Functions related to item-response theory
+
+* dquant.cpp is used to adjust eigenvectors of correlation matrices to obtain slope estimates for two-parameter item-response models involving binary or Poisson response variables.
+
+* invnorm.cpp finds the quantile function of a standard normal distribution.
+
+* invquantal.cpp finds the quantile function for several standard continuous distributions and also provides a logarithmic transformation.  The selection of output depends on a char  external variable choice defined as in quantal.cpp.
+
+* normf.cpp   finds the log-likelihood and associate derivatives for a trivial probit model used in invnorm.cpp to find the quantal function for the standard normal distribution.
+
+* start2pq.cpp finds starting values for a two-parameter item response model with binary or Poisson responses and a standard normal latent variable.
