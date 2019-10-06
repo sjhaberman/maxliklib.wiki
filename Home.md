@@ -3,22 +3,35 @@ Welcome to the maxliklib wiki!
 Maxliklib provides a library of C++ functions for use in maximum likelihood.  The library builds on the Armadillo library found at http://arma.sourceforge.net.  The Armadillo library is described in a paper, " Armadillo: a template-based C++ library for linear algebra,"  by Conrad Sanderson and Ryan Curtis in 2016 in the _Journal of Open Source Software_, 1, 26.  https://doi.org/10.1007/978-3-319-96418-8_50.  All numerical variables in maxliklib have type int or double.  Compilation flags depend on the specific operating system, C++ compiler, and location of the Armadillo installation.  When a function has a line "#include<armadillo\>," then compiling and linking requires use of the Armadillo library.
 
 ### Functions related to the Newton-Raphson algorithm
+
 These functions are in the repository directory **Newton-Raphson**.  They include the following:
+
 * newton.cpp is a single step in the Newton-Raphson algorithm for maximization of a real function on the real line when the second derivative of the function is always negative.
+
 * newtons.cpp is a single step in the Newton-Raphson algorithm for maximization of a real function on the real line.  The Newton-Raphson step is used for a negative second derivative.  Otherwise, a step for gradient ascent is used.
+
 * nr.cpp is a Newton-Raphson algorithm for maximization of a real function f.value on the real line with a continuous and negative second derivative such that f.value(*x*) approaches -&infin; as *|x|* approaches &infin;.  Some modifications of the algorithm are made to ensure stability.
+
 * nrb.cpp is a Newton-Raphson algorithm for maximization of a real function f.value on an open nonempty real interval with a continuous and negative second derivative such that f.value(*x*) approaches -&infin; as *x* approaches the upper or lower interval bound.  Some modifications of the algorithm are made to ensure stability and to ensure that iterations remain within the interval.
+
 * nrs.cpp is similar to nr.cpp; however, it is not required that the second continuous derivative be negative.  It still is required that a single critical point exists and f.value(*x*) approaches -&infin; as *|x|* approaches &infin;.  Some modifications of the Newton-Raphson algorithm are made to ensure stability.
+
 * nrbs.cpp is similar to nrs.cpp; however, the function is defined on a nonempty open real interval and f.value(*x*) approaches -&infin; as *x* approaches the upper or lower interval bound.  In addition to modifications of the Newton-Raphson algorithm in nrs.cpp, further modifications are made to ensure that iterations remain within the interval.
+
 * nrv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin;.  The Hessian matrix of f.value is assumed negative definite.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
+
 * nrbv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a nonempty open convex subset of a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; or as x approaches the boundary of the set.  The Hessian matrix of f.value is assumed negative definite.  Modifications of the Newton-Raphson algorithm are used to ensure stability.
+
 * nrvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; and such that f.value has only one critical point. It is assumed that f.value also has only one critical point on lines within the *p*-dimensional vector space. Modifications of the Newton-Raphson algorithm are used to ensure stability.
+
 * nrbvs.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a nonempty convex subsest of a *p*-dimensional vector space such that f.value(x) approaches -&infin; as the maximum norm |x| of the *p*-dimensional vector x approaches &infin; or as x approaches the set boundary and such that f.value has only one critical point. It is assumed that f.value also has only one critical point on intersections of lines within the vector space and the convex set. Modifications of the Newton-Raphson algorithm are used to ensure stability.
 
 * nrwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrv.cpp.  The algorithm is concerned with maximization of f.value(x+<i>a</i>v) over real *a* for *p*-dimensional vectors x and v such that f.value(x+<i>a</i>v) is strictly increasing at *a=0*.  The approach is closely related to that in nr.cpp.
+
 * nrbwv.cpp is a modified Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a nonempty open subset of a *p*-dimensional vector space under the conditions of nrbv.cpp.  The algorithm is concerned with maximization of f.value(x+<i>a</i>v) over real *a* for *p*-dimensional vectors x and v such that f.value(x+<i>a</i>v) is strictly increasing at *a=0*.  The approach is closely related to that in nrb.cpp.
 
 * nrswv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a *p*-dimensional vector space under the conditions of nrvs.cpp.  The algorithm is concerned with maximization of f.value(x+<i>a</i>v) over real *a* for *p*-dimensional vectors x and v such that f.value(x+<i>a</i>v) is strictly increasing at *a=0*.  The algorithm corresponds to gradient descent if the Hessian matrix of f.value at x is not negative-definite.
+
 * nrbswv.cpp is a Newton-Raphson algorithm for maximization of a twice continuously-differentiable real function f.value on a nonempty open convex subset of *p*-dimensional vector space under the conditions of nrbvs.cpp.  The algorithm is concerned with maximization of f.value(x+<i>a</i>v) over real *a* for *p*-dimensional vectors x and v such that f.value(x+<i>a</i>v) is strictly increasing at *a=0*.  The algorithm corresponds to gradient descent if the Hessian matrix of f.value at x is not negative-definite.
 
 ### Functions based on interpolation for two points
@@ -26,65 +39,104 @@ These functions are in the repository directory **Newton-Raphson**.  They includ
 These functions are in the directory twopoints.
 
 * davidon.cpp approximates the location of the maximum of a real function  on the real line by use of a cubic interpolation based on the value and derivative of the real function  at two distinct points.  The approach is closely related to the technical report of W. C. Davidon in 1959 with digital object identifier 10.2172/4252678 and Argonne National Laboratory code ANL-5990.
+
 * linear.cpp approximates the location of the maximum of a real function on the real line by use of a linear interpolation based on the derivative of the real function at two different points.
+
 * twopoint.cpp finds the location and value of the maximum of a real function on the real line that approaches -&infin; as the absolute value of the argument approaches &infin;.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
+
 * twopointb.cpp finds the location and value of the maximum of a real function on a nonempty open real interval that approaches -&infin; as the argument approaches the upper or lower bound of the interval.  The function only requires the function and its derivatives, although it is best used with functions that are thrice continuously differentiable.  The function is based on the cubic interpolation in davidon.cpp.
+
 * twopointg.cpp is a variation of twopoint.cpp used in multi-dimensional cases in maximization along a line with a vector space of finite dimension.
+
 * twopointbg.cpp is a variation of twopointg.cpp used in multi-dimensional cases in maximization along a line for a function on a nonempty open convex set within a vector space of finite dimension.
 
 
 ### Gradient ascent
 
 In the directory **gradascent** are the following functions for gradient ascent.
+
 * gradascent.cpp is for a real function on a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.  The function should approach -&infin; when the norm of the function argument approaches &infin;, the function should have a unique critical point, and the function should have a unique critical point along each line.
+
 * gradascent.cpp is for a real function on an open convex subset of a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.   The function should approach -&infin; whenever the norm of the function argument approaches &infin; or the function argument approaches a boundary point of the convex set, the function should have a unique critical point, and the function should have a unique critical point along each line.
 
 ### Utility functions
 
 These functions are in the directory **tools**.
+
 * modit.cpp is used to limit steps in algorithms.
+
 * rebound.cpp is used to update bounds on the location of a maximum.
 
 ### Functions related to quadrature
 
 These functions related to Hermite polynomials are all based on the weight function equal to the normal density function.
+
 * hermcoeff.cpp is used to compute the coefficient of a Hermite polynomial of a given order.
+
 * hermpoly.cpp is used to compute the value of a Hermite polynomial of a given order at a specific real value.
+
 * hermpw.cpp is used to compute the points and weights for Gauss-Hermite quadrature.
 
 These functions are related to adaptive quadrature.
+
 * adapt.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on the real line and to adjust the corresponding weight function.
+
 * adaptv.cpp is used to perform a linear transformation on a set of quadrature points for numerical integration of a real function on a vector space and to adjust the corresponding weight function.
+
 * gradfact.cpp enumerates all combinations of specified finite sets of integers;
+
 * gradprods.cpp finds quadrature weights and quadrature points for multivariate integration based on quadrature weights and quadrature points for univariate integration.
 
 ### Functions for maximization of the log likelihood for response variables with nonnegative integer values.
 These functions are in the repository directory **quantal**.  They all use the Newton-Raphson algorithm with modifications as in nrv.cpp.
+
 * cloglog.cpp finds the log likelihood component and associated first and second derivatives for the complementary log-log parameterization such that &beta; is the real number for which 1-exp[-exp(&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
+* cloglog1.cpp finds the log likelihood component and associated first derivative for the complementary log-log parameterization such that &beta; is the real number for which 1-exp[-exp(&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
+* cloglog0.cpp finds the log likelihood component for the complementary log-log parameterization such that &beta; is the real number for which 1-exp[-exp(&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
 * logit.cpp finds the log likelihood component and associated first and second derivatives for the logit parameterization such that &beta; is the real number for which 1/[1+exp(-&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
 * probit.cpp finds the log likelihood component and associated first and second derivatives for the probit parameterization such that &beta; is the real number  for which &Phi;(&beta;) is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.  Here &Phi; is the standard normal cumulative distribution function.
+
 * logmean.cpp finds the log likelihood component and associated first and second derivatives for the log-linear parameterization such that &beta; is the real number for which exp(&beta;) is the positive mean of a Poisson random variable *Y*.
+
 * quantal.cpp finds the log likelihood component and associated first and second derivatives for the parameterization such that &beta; is the real number defined as in  cloglog.cpp, logit.cpp, probit.cpp, and logmean.cpp.  The external char variable choice specifies which parametrization is used.
+
 * quantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which each response variable *Y* given a predictor vector *X* of dimension *p* is a Bernoulli or Poisson variable distributed as a random variable with an associated parameter *o*+&beta;'X for some unknown vector &beta; of dimension *p* and some known real number *o*.  The parametrization is determined as in quantal.cpp by the external char variable choice.
+
 * quantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model with parametrization defined as in quantallik.cpp.
+
 * cumloglog.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative complementary log-log parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1-exp[-exp(&beta;<sub>*y*</sub>)]=*P(Y&geq; y+1)/P(Y&geq;y)*.
+
 * cumlogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1/[1+exp(-&beta;<sub>*y*</sub>)] = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
 * cumprobit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative probit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, &Phi; is the cumulative distribution function of a standard normal random variable, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, &Phi;(&beta;<sub>*y*</sub>) = *P(Y&geq; y+1)/P(Y&geq;y)*.
 * multlogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the multinomial logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, for a nonnegative integers *y* less than *r*, the probability *P(Y=y)* is positive that *Y=y*, and &beta; is the vector of dimension *r-* such that exp(&beta;<sub>*y*</sub>) is *P(Y=y+1)/P(Y=0)* for each nonnegative integer *y<r-1*.
+
 * multquantal.cpp finds the log likelihood component and associated gradient and Hessian matrix for a polytomous random variable with a parameterization specified  by cumloglog.cpp, cumlogit.cpp, cumprobit.cpp, or multlogit.cpp.  The external char variable choice determined which parameterization is used.
+
 * multquantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response variable *Y* with nonnegative integer values less than the integer *r>1* conditional on the *r-1* by *p* predictor matrix X is distributed as a polytomous random variable with associated parameter o+X&beta;, where &beta; is an unknown  vector of dimension *p* and o is a known vector of dimension *r-1*.  The parameterization is specified as in multquantal.cpp.
-* multquantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in multquantallik.cpp.
+
 * ranklogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for a random vector Y of dimension *r*, *r>1*, on the set &Pi;(*r*) of *r*-dimensional vectors y with distinct nonnegative integer elements no greater than *r-1*.  The model here is an alternative parametrization of a model described in a paper by H. Stern in 1990 in *The Journal of the American Statistical Association*, volume 85, pages 558-564.  The digital object identifier is 10.2307/2289798.  The parameter vector &beta; has dimension *r-1*.  The vector Y has elements *Y<sub>i</sub>* for nonnegative integers less than *r*. The probability *P(Y<sub>0</sub>=y)* that *Y<sub>0</sub>=y* is positive for nonnegative integers *y<r*, and exp(&beta;<sub>*y*</sub>)=*P(Y<sub>0</sub>=y+1)/P(Y<sub>0</sub>=0)* for nonnegative integers *y<r-1*. If *i* is a positive integer less than *r-2*, let *y<sub>h</sub>*, *0&leq; h<i*, be distinct nonnegative integers less than *r*, and let <i>y</i> and <i>z</i> be distinct nonnegative integers less than <i>r</i> that are unequal to any of the <i>y<sub>h</sub></i>. Then  <i>P(Y<sub>0</sub>=y)/P(Y<sub>0</sub>=z)</i> is the ratio of the probability that <i>Y<sub>i</sub>=y</i> and <i>Y<sub>h</sub>=y<sub>h</sub></i> for <i>0&leq;h<i</i> and the probability that <i>Y<sub>i</sub>=z</i> and <i>Y<sub>h</sub>=y<sub>h</sub></i> for <i>0&leq;h<i</i>.
 
 * ranklogitlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter o+X&beta; for some unknown vector &beta; of dimension *p* and some known vector o of dimension *r-1*.  The parameterization is defined as  in ranklogit.cpp.
 
 * ranklogitmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in ranklogitlik.cpp.
+
 * gradf.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a general graded parameterization.
+
 * graded.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a graded parameterization specified  by gradf.cpp, gumbelf012.cpp, logisticf012.cpp, and normalf012.cpp.
+
 * gradedlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response variable *Y* with nonnegative integer values less than the integer *r>1* conditional on the *r-1* by *p* predictor matrix X is distributed as a polytomous random variable with associated parameter o+X&beta;, where &beta; is an unknown  vector of dimension *p* and o is a known vector of dimension *r-1*.  The parameterization is specified as in graded.cpp.
+
 * gradedmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in gradedlik.cpp.
+
 * gumbelf012.cpp provides the distribution function, first derivative, and second derivative for the standard Gumbel distribution.
+
 * logisticf012.cpp provides the distribution function, first derivative, and second derivative for the standard logistic distribution.
+
 * normalf012.cpp provides the distribution function, first derivative, and second derivative for the standard normal distribution.
 
 
@@ -92,19 +144,39 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 These functions are in the repository directory **continuous**.  
 
+
 * cont.cpp finds the log likelihood component and associated gradient and Hessian matrix at a real number *y* for a random variable distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard distribution and for a two-dimensional parameter vector &beta; of dimension 2.
+
+* cont1.cpp finds the log likelihood component and associated gradient at a real number *y* for a random variable distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard distribution and for a two-dimensional parameter vector &beta; of dimension 2.
 
 * contlik.cpp finds the log likelihood and associated gradient and Hessian matrix at a vector &beta; for a linear model with response variable *Y*  given the predictor matrix X of dimension 2 by *p* with an associated parameter X&beta; for some vector &beta; of dimension *p*.  The parameterization is defined as in cont.cpp.
 
+* gumbel012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard Gumbel distribution.
+
+* gumbel01.cpp finds the log density and first derivative of the log density for the standard Gumbel distribution.
+
+
 * locationscale.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
+
+* locationscale1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
 
 * logistic012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard logistic distribution.
 
-* logistic.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+* logistic01.cpp finds the log density and first derivative of the log density  for the standard logistic distribution.
+
+* logistic.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard logistic distribution  for a two-dimensional vector &beta;.
+
+* logistic1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard logistic distribution  for a two-dimensional vector &beta;.
 
 * normal012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard normal distribution.
 
+* normal01.cpp finds the log density and first derivative of the log density for the standard normal distribution.
+
+
 * normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+
+* normal1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+
 
 ### Functions related to item-response theory
 
