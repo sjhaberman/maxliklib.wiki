@@ -5,6 +5,6 @@ locationscale1.cpp finds the log likelihood component and associated gradient at
 
 The function declaration is
 
-fd1bv locationscale1(double y,vec beta,<fd2(double)> f)
+fd1bv locationscale1(double y,vec beta,<fd1(double)> f)
 
-Here f is log g and the corresponding first  derivative1. The struct fd2 has elements value and der1 that correspond respectively to the value and first derivative of the log density.  The struct fd1bv has double element value, vec element grad,  and bool element fin.  The log likelihood component is value, and the gradient is grad.  The variable fin is true if element beta(1) is positive and false otherwise.  The Armadillo library is required.
+Here f is log g and the corresponding first  derivative1. The struct fd1 has elements value and der1 that correspond respectively to the value and first derivative of the log density.  The struct fd1bv has double element value, vec element grad,  and bool element fin.  The log likelihood component is value, and the gradient is grad.  The variable fin is true if element beta(1) is positive and false otherwise.  The Armadillo library is required.

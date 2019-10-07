@@ -5,6 +5,6 @@ normal1.cpp  finds the log likelihood component and associated gradient  at a re
 
 The function declaration is
 
-fd1bv normal012(double y,vec beta)
+fd1bv normal1(double y,vec beta)
 
 The struct fd1bv has double element value, vec element grad,  and bool element fin.  The log likelihood component is value, and the gradient is grad.  The variable fin is true if element beta(1) is positive and false otherwise.  The Armadillo library, locationscale1.cpp, and normal01.cpp are required.

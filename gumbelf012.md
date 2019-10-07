@@ -1,5 +1,5 @@
 ## gumbelf012.cpp
-gumbelf012.cpp finds the distribution function and associated first and second derivative at a real number *y* for a standard gumbel distribution with density exp[-y-exp(-*y*)] at *y*.
+gumbelf012.cpp finds the distribution function and associated first and second derivative at a real number *y* for a standard Gumbel distribution with density exp[-y-exp(-*y*)] at *y*.
 
 
 The function declaration is

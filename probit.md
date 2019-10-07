@@ -6,4 +6,4 @@ The function declaration is
 
 fd2 probit(int y, double beta)
 
-The struct fd2 has elements value, der1, and der2.  Here value is the log likelihood component and der1 and der2 are the respective first and second derivatives.  The integer y is the response of 0 or 1, and beta is the parameter &beta;.
+The struct fd2 has elements value, der1, and der2.  Here value is the log likelihood component and der1 and der2 are the respective first and second derivatives.  The integer y is the response of 0 or 1, and beta is the parameter &beta;.  The Armadillo library is required.

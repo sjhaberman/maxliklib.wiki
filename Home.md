@@ -1,5 +1,6 @@
 Welcome to the maxliklib wiki!
 # Maxliklib: C++ functions for use in maximum likelihood
+
 Maxliklib provides a library of C++ functions for use in maximum likelihood.  The library builds on the Armadillo library found at http://arma.sourceforge.net.  The Armadillo library is described in a paper, " Armadillo: a template-based C++ library for linear algebra,"  by Conrad Sanderson and Ryan Curtis in 2016 in the _Journal of Open Source Software_, 1, 26.  https://doi.org/10.1007/978-3-319-96418-8_50.  All numerical variables in maxliklib have type int or double.  Compilation flags depend on the specific operating system, C++ compiler, and location of the Armadillo installation.  When a function has a line "#include<armadillo\>," then compiling and linking requires use of the Armadillo library.
 
 ### Functions related to the Newton-Raphson algorithm
@@ -98,24 +99,74 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 * logit.cpp finds the log likelihood component and associated first and second derivatives for the logit parameterization such that &beta; is the real number for which 1/[1+exp(-&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
 
+* logit1.cpp finds the log likelihood component and associated first  derivative for the logit parameterization such that &beta; is the real number for which 1/[1+exp(-&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
+* logit0.cpp finds the log likelihood component  for the logit parameterization such that &beta; is the real number for which 1/[1+exp(-&beta;)] is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.
+
+
 * probit.cpp finds the log likelihood component and associated first and second derivatives for the probit parameterization such that &beta; is the real number  for which &Phi;(&beta;) is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.  Here &Phi; is the standard normal cumulative distribution function.
+
+* probit1.cpp finds the log likelihood component and associated first derivative for the probit parameterization such that &beta; is the real number  for which &Phi;(&beta;) is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.  Here &Phi; is the standard normal cumulative distribution function.
+
+* probit0.cpp finds the log likelihood component  for the probit parameterization such that &beta; is the real number  for which &Phi;(&beta;) is the positive probability *P(Y=1)<1* that a Bernoulli variable *Y* is equal to 1.  Here &Phi; is the standard normal cumulative distribution function.
+
 
 * logmean.cpp finds the log likelihood component and associated first and second derivatives for the log-linear parameterization such that &beta; is the real number for which exp(&beta;) is the positive mean of a Poisson random variable *Y*.
 
+* logmean1.cpp finds the log likelihood component and associated first derivative for the log-linear parameterization such that &beta; is the real number for which exp(&beta;) is the positive mean of a Poisson random variable *Y*.
+
+* logmean0.cpp finds the log likelihood component a for the log-linear parameterization such that &beta; is the real number for which exp(&beta;) is the positive mean of a Poisson random variable *Y*.
+
 * quantal.cpp finds the log likelihood component and associated first and second derivatives for the parameterization such that &beta; is the real number defined as in  cloglog.cpp, logit.cpp, probit.cpp, and logmean.cpp.  The external char variable choice specifies which parametrization is used.
 
+* quantal1.cpp finds the log likelihood component and associated first derivative for the parameterization such that &beta; is the real number defined as in  cloglog1.cpp, logit1.cpp, probit1.cpp, and logmean1.cpp.  The external char variable choice specifies which parametrization is used.
+
+* quantal0.cpp finds the log likelihood component for the parameterization such that &beta; is the real number defined as in  cloglog0.cpp, logit0.cpp, probit0.cpp, and logmean0.cpp.  The external char variable choice specifies which parametrization is used.
+
+
 * quantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which each response variable *Y* given a predictor vector *X* of dimension *p* is a Bernoulli or Poisson variable distributed as a random variable with an associated parameter *o*+&beta;'X for some unknown vector &beta; of dimension *p* and some known real number *o*.  The parametrization is determined as in quantal.cpp by the external char variable choice.
+
+* quantallik1.cpp finds the log likelihood and associated gradient for a model in which each response variable *Y* given a predictor vector *X* of dimension *p* is a Bernoulli or Poisson variable distributed as a random variable with an associated parameter *o*+&beta;'X for some unknown vector &beta; of dimension *p* and some known real number *o*.  The parametrization is determined as in quantal1.cpp by the external char variable choice.
+
+* quantallik0.cpp finds the log likelihood  for a model in which each response variable *Y* given a predictor vector *X* of dimension *p* is a Bernoulli or Poisson variable distributed as a random variable with an associated parameter *o*+&beta;'X for some unknown vector &beta; of dimension *p* and some known real number *o*.  The parametrization is determined as in quantal0.cpp by the external char variable choice.
+
 
 * quantalmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model with parametrization defined as in quantallik.cpp.
 
 * cumloglog.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative complementary log-log parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1-exp[-exp(&beta;<sub>*y*</sub>)]=*P(Y&geq; y+1)/P(Y&geq;y)*.
 
+
+* cumloglog1.cpp finds the log likelihood component and associated gradient  for the cumulative complementary log-log parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1-exp[-exp(&beta;<sub>*y*</sub>)]=*P(Y&geq; y+1)/P(Y&geq;y)*.
+
+* cumloglog0.cpp finds the log likelihood component   for the cumulative complementary log-log parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1-exp[-exp(&beta;<sub>*y*</sub>)]=*P(Y&geq; y+1)/P(Y&geq;y)*.
+
 * cumlogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1/[1+exp(-&beta;<sub>*y*</sub>)] = *P(Y&geq; y+1)/P(Y&geq;y)*.
 
+
+* cumlogit1.cpp finds the log likelihood component and associated gradient for the cumulative logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1/[1+exp(-&beta;<sub>*y*</sub>)] = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
+* cumlogit0.cpp finds the log likelihood component for the cumulative logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, 1/[1+exp(-&beta;<sub>*y*</sub>)] = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
 * cumprobit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the cumulative probit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, &Phi; is the cumulative distribution function of a standard normal random variable, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, &Phi;(&beta;<sub>*y*</sub>) = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
+* cumprobit1.cpp finds the log likelihood component and associated gradient for the cumulative probit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, &Phi; is the cumulative distribution function of a standard normal random variable, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, &Phi;(&beta;<sub>*y*</sub>) = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
+* cumprobit0.cpp finds the log likelihood component for the cumulative probit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, *Y=y* with positive probability *P(Y=y)* for all nonnegative  integers *y<r*, *P(Y&geq;y)* is the probability that *Y&geq;y*, &Phi; is the cumulative distribution function of a standard normal random variable, and &beta; is the vector of dimension *r-1* such that, for all nonnegative integers *y<r-1*, &Phi;(&beta;<sub>*y*</sub>) = *P(Y&geq; y+1)/P(Y&geq;y)*.
+
+
 * multlogit.cpp finds the log likelihood component and associated gradient and Hessian matrix for the multinomial logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, for a nonnegative integers *y* less than *r*, the probability *P(Y=y)* is positive that *Y=y*, and &beta; is the vector of dimension *r-* such that exp(&beta;<sub>*y*</sub>) is *P(Y=y+1)/P(Y=0)* for each nonnegative integer *y<r-1*.
 
+* multlogit1.cpp finds the log likelihood component and associated gradient  for the multinomial logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, for a nonnegative integers *y* less than *r*, the probability *P(Y=y)* is positive that *Y=y*, and &beta; is the vector of dimension *r-* such that exp(&beta;<sub>*y*</sub>) is *P(Y=y+1)/P(Y=0)* for each nonnegative integer *y<r-1*.
+
+* multlogit0.cpp finds the log likelihood component  for the multinomial logit parameterization in which, for an integer *r>1*, *Y* is a nonnegative random variable with integer values less than *r*, for a nonnegative integers *y* less than *r*, the probability *P(Y=y)* is positive that *Y=y*, and &beta; is the vector of dimension *r-* such that exp(&beta;<sub>*y*</sub>) is *P(Y=y+1)/P(Y=0)* for each nonnegative integer *y<r-1*.
+
+
 * multquantal.cpp finds the log likelihood component and associated gradient and Hessian matrix for a polytomous random variable with a parameterization specified  by cumloglog.cpp, cumlogit.cpp, cumprobit.cpp, or multlogit.cpp.  The external char variable choice determined which parameterization is used.
+
+* multquantal1.cpp finds the log likelihood component and associated gradient  for a polytomous random variable with a parameterization specified  by cumloglog1.cpp, cumlogit1.cpp, cumprobit1.cpp, or multlogit1.cpp.  The external char variable choice determined which parameterization is used.
+
+* multquantal0.cpp finds the log likelihood componentfor a polytomous random variable with a parameterization specified  by cumloglog0.cpp, cumlogit0.cpp, cumprobit0.cpp, or multlogit0.cpp.  The external char variable choice determined which parameterization is used.
+
 
 * multquantallik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response variable *Y* with nonnegative integer values less than the integer *r>1* conditional on the *r-1* by *p* predictor matrix X is distributed as a polytomous random variable with associated parameter o+X&beta;, where &beta; is an unknown  vector of dimension *p* and o is a known vector of dimension *r-1*.  The parameterization is specified as in multquantal.cpp.
 
@@ -127,17 +178,41 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 * gradf.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a general graded parameterization.
 
+* gradf1.cpp finds the log likelihood component and gradient for a polytomous random variable with a general graded parameterization.
+
+* gradf0.cpp finds the log likelihood component  for a polytomous random variable with a general graded parameterization.
+
 * graded.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a graded parameterization specified  by gradf.cpp, gumbelf012.cpp, logisticf012.cpp, and normalf012.cpp.
+
+* graded1.cpp finds the log likelihood component and gradient for a polytomous random variable with a graded parameterization specified  by gradf1.cpp, gumbelf01.cpp, logisticf01.cpp, and normalf01.cpp.
+
+* graded0.cpp finds the log likelihood component  for a polytomous random variable with a graded parameterization specified  by gradf0.cpp, gumbelf0.cpp, logisticf0.cpp, and normalf0.cpp.
 
 * gradedlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response variable *Y* with nonnegative integer values less than the integer *r>1* conditional on the *r-1* by *p* predictor matrix X is distributed as a polytomous random variable with associated parameter o+X&beta;, where &beta; is an unknown  vector of dimension *p* and o is a known vector of dimension *r-1*.  The parameterization is specified as in graded.cpp.
 
 * gradedmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in gradedlik.cpp.
 
+
 * gumbelf012.cpp provides the distribution function, first derivative, and second derivative for the standard Gumbel distribution.
+
+* gumbelf01.cpp provides the distribution function and first derivative for the standard Gumbel distribution.
+
+* gumbelf0.cpp provides the distribution function for the standard Gumbel distribution.
+
 
 * logisticf012.cpp provides the distribution function, first derivative, and second derivative for the standard logistic distribution.
 
+* logisticf01.cpp provides the distribution function and first derivative for the standard logistic distribution.
+
+* logisticf0.cpp provides the distribution function  for the standard logistic distribution.
+
+
 * normalf012.cpp provides the distribution function, first derivative, and second derivative for the standard normal distribution.
+
+* normalf01.cpp provides the distribution function and first derivative for the standard normal distribution.
+
+* normalf0.cpp provides the distribution function for the standard normal distribution.
+
 
 
 ### Functions for maximization of the log likelihood for response variables with continuous distributions.
@@ -149,33 +224,60 @@ These functions are in the repository directory **continuous**.
 
 * cont1.cpp finds the log likelihood component and associated gradient at a real number *y* for a random variable distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard distribution and for a two-dimensional parameter vector &beta; of dimension 2.
 
+* cont0.cpp finds the log likelihood component  at a real number *y* for a random variable distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard distribution and for a two-dimensional parameter vector &beta; of dimension 2.
+
+
 * contlik.cpp finds the log likelihood and associated gradient and Hessian matrix at a vector &beta; for a linear model with response variable *Y*  given the predictor matrix X of dimension 2 by *p* with an associated parameter X&beta; for some vector &beta; of dimension *p*.  The parameterization is defined as in cont.cpp.
+
+* gumbel.cpp finds the log likelihood component and associated gradient and Hessian matrix at a real number *y* with density g(&beta;(0)+&beta;(1)*z*)&beta;(1), where g is the density of the standard Gumbel distribution, for a parameter vector &beta; of dimension 2.
+
+* gumbel1.cpp finds the log likelihood component and associated gradient  at a real number *y* with density g(&beta;(0)+&beta;(1)*z*)&beta;(1), where g is the density of the standard Gumbel distribution, for a parameter vector &beta; of dimension 2.
+
+* gumbel0.cpp finds the log likelihood component  at a real number *y* with density g(&beta;(0)+&beta;(1)*z*)&beta;(1), where g is the density of the standard Gumbel distribution, for a parameter vector &beta; of dimension 2.
+
 
 * gumbel012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard Gumbel distribution.
 
 * gumbel01.cpp finds the log density and first derivative of the log density for the standard Gumbel distribution.
+
+* gumbel00.cpp finds the log density  for the standard Gumbel distribution.
+
 
 
 * locationscale.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
 
 * locationscale1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
 
+* locationscale0.cpp finds the log likekihood component for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a known standard distribution such as a standard normal distribution for a two-dimensional vector &beta;.
+
+
 * logistic012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard logistic distribution.
 
 * logistic01.cpp finds the log density and first derivative of the log density  for the standard logistic distribution.
+
+* logistic00.cpp finds the log density   for the standard logistic distribution.
+
 
 * logistic.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard logistic distribution  for a two-dimensional vector &beta;.
 
 * logistic1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard logistic distribution  for a two-dimensional vector &beta;.
 
+* logistic0.cpp finds the log likekihood component for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard logistic distribution  for a two-dimensional vector &beta;.
+
+
+
 * normal012.cpp finds the log density, first derivative of the log density, and second derivative of the log density for the standard normal distribution.
 
 * normal01.cpp finds the log density and first derivative of the log density for the standard normal distribution.
+
+* normal00.cpp finds the log density  for the standard normal distribution.
 
 
 * normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
 * normal1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+
+* normal0.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
 
 ### Functions related to item-response theory
