@@ -277,12 +277,18 @@ These functions are in the repository directory **continuous**.
 * normal00.cpp finds the log density  for the standard normal distribution.
 
 
-* normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+* normal.cpp finds the log likekihood component, gradient, and Hessian matrix for a  random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
-* normal1.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+* normal1.cpp finds the log likekihood component and gradient for a  random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
-* normal0.cpp finds the log likekihood component and gradient for a continuous random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
+* normal0.cpp finds the log likekihood component  for a  random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
+* normalv.cpp finds the log likekihood component, gradient, and Hessian matrix  for a  random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
+
+* normalv1.cpp finds the log likekihood component and gradient for a  random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
+.
+
+* normalv0.cpp finds the log likekihood component for a  random vector y that is distributed as of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
 
 ### Functions related to item-response theory
 
