@@ -283,12 +283,20 @@ These functions are in the repository directory **continuous**.
 
 * normal0.cpp finds the log likekihood component  for a  random variable *y* that is distributed as &beta;(0)+&beta;(1)*z* for a random variable *z* with a standard normal distribution  for a two-dimensional vector &beta;.
 
-* normalv.cpp finds the log likekihood component, gradient, and Hessian matrix  for a  random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
+* normalv.cpp finds the log likekihood component, gradient, and Hessian matrix  for a  random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.  The associated parameter vector of dimension *d*(*d*+3)/2 has initial elements equal to the elements of v and remaining elements equal to the elements of lower triangle of A.
 
-* normalv1.cpp finds the log likekihood component and gradient for a  random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
+* normalv1.cpp finds the log likekihood component and gradient for a
+ random vector y of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution. The associated parameter vector of dimension *d*(*d*+3)/2 has initial elements equal to the elements of v and remaining elements equal to the elements of lower triangle of A.
 .
 
-* normalv0.cpp finds the log likekihood component for a  random vector y that is distributed as of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution.
+* normalv0.cpp finds the log likekihood component for a  random vector y that is distributed as of dimension *d*>0 that is distributed as v+Az for a vector v of dimension *d*, a lower-triangular *d* by *d* matrix A, and a random vector z with a standard multivariate normal distribution. The associated parameter vector of dimension *d*(*d*+3)/2 has initial elements equal to the elements of v and remaining elements equal to the elements of lower triangle of A.
+
+* normalvlik.cpp finds the log likekihood, gradient, and Hessian matrix  for a  model for *n* continous response vectors Y<sub>i</sub>, *0&le;i<n*, of positive and finite dimension *d* and corresponding  *q* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer and *q=d(d+3)/2*.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a multivariate normal random vector with a parameter vector o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension *q*.  The parameter vector is defined as in normalv.cpp.
+
+* normalvlik1.cpp finds the log likekihood and gradient for a  model for *n* continous response vectors Y<sub>i</sub>, *0&le;i<n*, of positive and finite dimension *d* and corresponding  *q* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer and *q=d(d+3)/2*.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a multivariate normal random vector with a parameter vector o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension *q*.  The parameter vector is defined as in normalv1.cpp.
+
+* normalvlik0.cpp finds the log likekihood for a  model for *n* continous response vectors Y<sub>i</sub>, *0&le;i<n*, of positive and finite dimension *d* and corresponding  *q* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer and *q=d(d+3)/2*.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a multivariate normal random vector with a parameter vector o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension *q*.  The parameter vector is defined as in normalv0.cpp.
+
 
 ### Functions related to item-response theory
 

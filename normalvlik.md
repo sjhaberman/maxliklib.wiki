@@ -1,5 +1,5 @@
 ## normalvlik.cpp
-normalvlik.cpp provides the log likelihood and its gradient and Hessian matrix for a model for *n* continous response vectors Y<sub>i</sub>, *0&le;i<n*, of positive and finite dimension *d* and corresponding  *q* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer and *q=d(d+3)/2*.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a continuous random variable with a parameter o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension *q*.  
+normalvlik.cpp provides the log likelihood and its gradient and Hessian matrix for a model for *n* continuous response vectors Y<sub>i</sub>, *0&le;i<n*, of positive and finite dimension *d* and corresponding  *q* by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer and *q=d(d+3)/2*.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a multivariate normal random variable with a parameter vector o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension *q*.  The parameter vector is defined as in normalv.cpp.
 
 The function declaration is
 
