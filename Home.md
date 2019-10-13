@@ -183,6 +183,10 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 * ranklogitlik.cpp finds the log likelihood and associated gradient and Hessian matrix for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter o+X&beta; for some unknown vector &beta; of dimension *p* and some known vector o of dimension *r-1*.  The parameterization is defined as  in ranklogit.cpp.
 
+* ranklogitlik1.cpp finds the log likelihood and associated gradient for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter o+X&beta; for some unknown vector &beta; of dimension *p* and some known vector o of dimension *r-1*.  The parameterization is defined as  in ranklogit1.cpp.
+
+* ranklogitlik0.cpp finds the log likelihood  for a model in which the response vector Y in &Pi;(*r*), *r* an integer greater than 1, given the predictor matrix X of dimension *r-1* by *p* has the distribution of a random vector in $\Pi;(*r*) with an associated parameter o+X&beta; for some unknown vector &beta; of dimension *p* and some known vector o of dimension *r-1*.  The parameterization is defined as  in ranklogit0.cpp.
+
 * ranklogitmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in ranklogitlik.cpp.
 
 * gradf.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a general graded parameterization.
