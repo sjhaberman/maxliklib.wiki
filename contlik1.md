@@ -1,6 +1,6 @@
 ## contlik1.cpp
 
-contlik1.cpp provides the log likelihood and its gradient  for a model for *n* continous response variables *Y<sub>i</sub>*, *0&leq;i<n*, and corresponding 2 by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a continuous random variable with a parameter o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension 2.  The parameter definition is determined by the external char variable choice defined as in cont1.cpp.  
+contlik1.cpp provides the log likelihood and its gradient  for a model for *n* continous response variables *Y<sub>i</sub>*, *0&leq;i<n*, and corresponding 2 by *p* predictor matrices X<sub>*i*</sub>, where *p* is a positive integer.  The conditional distribution of *Y<sub>i</sub>* given X<sub>*i*</sub> is that of a continuous random variable with a parameter o<sub>*i*</sub>+X<sub>*i*</sub>&beta; for an unknown  vector &beta; of dimension *p* and a known vector o<sub>*i*</sub> of dimension 2.   The parameter definition is determined by the external char array choices and the external variable choice.  For each observation *i*, the parametrization in cont1.cpp is defined by choice=choices[i]. 
 
 The function declaration is
 
