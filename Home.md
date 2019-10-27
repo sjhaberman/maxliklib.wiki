@@ -58,7 +58,7 @@ In the directory **gradascent** are the following functions for gradient ascent.
 
 * gradascent.cpp is for a real function on a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.  The function should approach -&infin; when the norm of the function argument approaches &infin;, the function should have a unique critical point, and the function should have a unique critical point along each line.
 
-* gradascent.cpp is for a real function on an open convex subset of a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.   The function should approach -&infin; whenever the norm of the function argument approaches &infin; or the function argument approaches a boundary point of the convex set, the function should have a unique critical point, and the function should have a unique critical point along each line.
+* gradascentb.cpp is for a real function on an open convex subset of a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.   The function should approach -&infin; whenever the norm of the function argument approaches &infin; or the function argument approaches a boundary point of the convex set, the function should have a unique critical point, and the function should have a unique critical point along each line.
 
 ### Utility functions
 
@@ -250,6 +250,14 @@ These functions are in the repository directory **continuous**.
 * contlik1.cpp finds the log likelihood and associated gradient at a vector &beta; for a linear model with response variable *Y*  given the predictor matrix X of dimension 2 by *p* with an associated parameter X&beta; for some vector &beta; of dimension *p*.  For each observation, the char array choices defines the char variable choice used as in cont1.cpp to determine the parameterization.
 
 * contlik0.cpp finds the log likelihood at a vector &beta; for a linear model with response variable *Y*  given the predictor matrix X of dimension 2 by *p* with an associated parameter X&beta; for some vector &beta; of dimension *p*.  For each observation, the char array choices defines the char variable choice used as in cont0.cpp to determine the parameterization.
+
+
+
+* contmle.cpp finds the maximum likelihood, maximum likelihood estimates, and associated Hessian matrix at the maximum likelihood estimate for a model defined as in contlik.cpp.  The Newton-Raphson algorithm of nrbv.cpp is used.
+
+* contmle1.cpp finds the maximum likelihood and maximum likelihood estimates for a model defined as in contlik1.cpp.  The gradient ascent algorithm of gradascentb.cpp is employed.
+
+
 
 
 * gumbel.cpp finds the log likelihood component and associated gradient and Hessian matrix at a real number *y* with density g(&beta;(0)+&beta;(1)*z*)&beta;(1), where g is the density of the standard Gumbel distribution, for a parameter vector &beta; of dimension 2.

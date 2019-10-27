@@ -1,7 +1,7 @@
 ## gradascent.cpp
 The function gradascentb.cpp uses a gradient-ascent algorithm for maximization of a differentiable real function f.value defined, for some known positive integer dimension *p*, on a nonempty open convex subset the space of *p*-dimensional vectors.  The maximum norm |x| of a *p*-dimensional vector x is the maximum absolute value of an element of x.  The algorithm assumes that, if |x| approaches &infin; and x is in the convex set, f.value(x) approaches -&infin;.  If x is in the convex set and approaches a boundary point of the set, then f.value(x) also approaches -&infin;.  The function f.value has only one critical point.  In addition, along any line, f.value has a unique critical point.
 
-The function declaration for gradient.cpp is
+The function declaration for gradascentb.cpp is
 
 twopointgvarb gradascentb(const int maxit,const int maxits,
         const double tol,const vec start,
@@ -10,7 +10,7 @@ twopointgvarb gradascentb(const int maxit,const int maxits,
 
 The function gradascentb.cpp returns a struct object with members locmax, max, grad, and fin. Here locmax is the location of the maximum of f.value, max is the maximum value of f.value, grad is the gradient of f.value at locmax, and fin is true if, and only if, start is in the convex set.  The value of grad should be close to the *p*-dimensional vector with all elements 0, but typically some elements of grad are not exactly 0 due to the fact that the algorithm only approximates the maximum.  Vector and matrix definitions use the Armadillo library.
 
-The arguments of gradascent.cpp are the following:
+The arguments of gradascentb.cpp are the following:
 
 * maxit: the maximum number of main iterations should be positive.
 * maxits: the maximum number of secondary iterations should be positive.
