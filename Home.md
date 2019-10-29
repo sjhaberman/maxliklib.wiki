@@ -211,6 +211,9 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 * gradedmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in gradedlik.cpp.
 
+* gradedmle1.cpp finds the maximum log likelihood and maximum-likelihood estimate  for a model defined as in gradedlik1.cpp.
+
+
 * gumbelf012.cpp provides the distribution function, first derivative, and second derivative for the standard Gumbel distribution.
 
 * gumbelf01.cpp provides the distribution function and first derivative for the standard Gumbel distribution.
