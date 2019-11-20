@@ -195,6 +195,9 @@ These functions are in the repository directory **quantal**.  They all use the N
 
 * ranklogitmle.cpp finds the maximum log likelihood, maximum-likelihood estimate, and Hessian matrix of the log likelihood at the maximum-likelihood estimate for a model defined as in ranklogitlik.cpp.
 
+* ranklogitmle1.cpp finds the maximum log likelihood and maximum-likelihood estimate for a model defined as in ranklogitlik1.cpp.
+
+
 * gradf.cpp finds the log likelihood component, gradient, and Hessian matrix for a polytomous random variable with a general graded parameterization.
 
 * gradf1.cpp finds the log likelihood component and gradient for a polytomous random variable with a general graded parameterization.
