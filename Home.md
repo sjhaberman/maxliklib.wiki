@@ -60,6 +60,14 @@ In the directory **gradascent** are the following functions for gradient ascent.
 
 * gradascentb.cpp is for a real function on an open convex subset of a finite-dimensional vector space that are at least continuously differentiable, although the algorithm is best-behaved if the function is thrice continuously differentiable.   The function should approach -&infin; whenever the norm of the function argument approaches &infin; or the function argument approaches a boundary point of the convex set, the function should have a unique critical point, and the function should have a unique critical point along each line.
 
+### Cyclic ascent
+
+In the directory cyclic are the following functions used for cyclic ascent.
+
+* cyclic.cpp is for a real function on a *p*-dimensional vector space that has a continuous and negative-definite Hessian matrix and achieves its maximum.
+
+* nrcv.cpp is a modified Newton-Raphson algorithm for maximization of a real function defined as in cyclic.cpp subject to the constraint that, for a starting vector x and a nonnegative integer *j* less than *p*, the only vectors y considered are those in which the only element of y and x that differ is element *j*.
+
 ### Utility functions
 
 These functions are in the directory **tools**.
