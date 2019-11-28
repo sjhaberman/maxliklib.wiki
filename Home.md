@@ -72,6 +72,8 @@ In the directory cyclic are the following functions used for cyclic ascent.
 
 These functions are in the directory **tools**.
 
+* lw.cpp finds the probability mass function of the sum of mutually independent Bernoulli random variables by use of the algorithm of Frederic Lord and Marilyn Wingersky. 
+
 * modit.cpp is used to limit steps in algorithms.
 
 * rebound.cpp is used to update bounds on the location of a maximum.
