@@ -1,1 +1,1 @@
-Stub
+For information, see the Documents folder in the main repository.
