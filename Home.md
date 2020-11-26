@@ -1,1 +1,1 @@
-For information, see the Documents folder in the main repository.
+For information concerning the repository contents, see the documents folder in the main repository.
